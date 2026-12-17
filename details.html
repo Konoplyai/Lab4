@@ -42,6 +42,7 @@
           <li><a href="#characteristics">Характеристики</a></li>
           <li><a href="#growing-calendar">Календар вирощування</a></li>
           <li><a href="#packaging">Фасування й ціни</a></li>
+          <li><a href="#review">Відгук</a></li>
         </ul>
       </nav>
 
@@ -169,6 +170,64 @@
         </table>
       </section>
 
+      <section class="product__section review" id="review" aria-labelledby="review-title">
+        <h2 id="review-title">Відгук</h2>
+        <p>Поділіться враженнями про насіння: як зійшло, який урожай. Поля з позначкою «обов'язково» потрібно заповнити.</p>
+        <form class="form review-form" id="review-form" action="./details.html" method="get">
+          <input type="hidden" name="productId" value="1">
+          <p class="form__field">
+            <label class="form__label" for="review-name">Ім'я</label>
+            <input class="form__input" type="text" id="review-name" name="authorName" maxlength="60" autocomplete="name">
+          </p>
+          <p class="form__field">
+            <label class="form__label" for="review-email">Електронна пошта (обов'язково)</label>
+            <input class="form__input" type="email" id="review-email" name="email" required autocomplete="email" aria-describedby="review-email-hint">
+            <span class="form__hint" id="review-email-hint">Не публікується, потрібна лише для зворотного зв'язку.</span>
+          </p>
+          <p class="form__field">
+            <label class="form__label" for="review-phone">Телефон</label>
+            <input class="form__input" type="tel" id="review-phone" name="phone" pattern="\+380[0-9]{9}" autocomplete="tel" aria-describedby="review-phone-hint">
+            <span class="form__hint" id="review-phone-hint">Необов'язково. Формат: +380 і дев'ять цифр без пробілів, наприклад +380501234567.</span>
+          </p>
+          <fieldset class="form__group form__group--inline">
+            <legend class="form__legend">Оцінка (обов'язково)</legend>
+            <input class="form__check" type="radio" id="review-rating-1" name="rating" value="1" required>
+            <label for="review-rating-1">1 — погано</label>
+            <input class="form__check" type="radio" id="review-rating-2" name="rating" value="2">
+            <label for="review-rating-2">2</label>
+            <input class="form__check" type="radio" id="review-rating-3" name="rating" value="3">
+            <label for="review-rating-3">3</label>
+            <input class="form__check" type="radio" id="review-rating-4" name="rating" value="4">
+            <label for="review-rating-4">4</label>
+            <input class="form__check" type="radio" id="review-rating-5" name="rating" value="5">
+            <label for="review-rating-5">5 — чудово</label>
+          </fieldset>
+          <p class="form__field">
+            <label class="form__label" for="review-place">Де вирощували</label>
+            <input class="form__input" type="text" id="review-place" name="growingPlace" list="growing-places" maxlength="40" autocomplete="off" aria-describedby="review-place-hint">
+            <datalist id="growing-places">
+              <option value="Опалювана теплиця"></option>
+              <option value="Плівкова теплиця"></option>
+              <option value="Відкритий ґрунт"></option>
+              <option value="Балкон або підвіконня"></option>
+            </datalist>
+            <span class="form__hint" id="review-place-hint">Оберіть із підказок або введіть свій варіант.</span>
+          </p>
+          <p class="form__field">
+            <label class="form__label" for="review-comment">Коментар (обов'язково)</label>
+            <textarea class="form__input form__input--textarea" id="review-comment" name="comment" required minlength="10" maxlength="1000" rows="5" aria-describedby="review-comment-hint"></textarea>
+            <span class="form__hint" id="review-comment-hint">Від 10 до 1000 символів.</span>
+          </p>
+          <p class="form__field form__field--check">
+            <input class="form__check" type="checkbox" id="review-agree" name="agree" value="true" required>
+            <label for="review-agree">Погоджуюся з правилами публікації відгуків (обов'язково)</label>
+          </p>
+          <p class="form__actions">
+            <button class="button button--primary" type="submit">Надіслати відгук</button>
+          </p>
+        </form>
+      </section>
+
       <p class="product__back"><a href="./index.html#product-1">Повернутися до каталогу</a></p>
     </article>
   </main>
@@ -179,6 +238,7 @@
       Пошта: <a href="mailto:shop@hryadka.example">shop@hryadka.example</a><br>
       Телефон: <a href="tel:+380000000000">+38 (000) 000-00-00</a>
     </address>
+    <p class="site-footer__admin"><a href="./admin.html">Адміністрування</a></p>
     <p class="site-footer__copyright">
       <small>© <time datetime="2026">2026</time> Конопля Іван, група ІН-42/1. Навчальний проєкт з дисципліни «Клієнтські технології Web-програмування».</small>
     </p>
